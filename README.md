@@ -33,7 +33,7 @@
 ## Quickstart (< 5 Commands)
 
 ```bash
-git clone [https://github.com/akkii01/samsung-waferguard.git](https://github.com/akkii01/samsung-waferguard.git)
+git clone https://github.com/akkii01/samsung-waferguard.git
 cd samsung-waferguard
 python -m venv venv && .\venv\Scripts\Activate
 pip install -e .
