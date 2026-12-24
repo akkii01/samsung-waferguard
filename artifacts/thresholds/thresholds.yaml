@@ -1,0 +1,6 @@
+threshold_combined: 0.9681
+mu_mse: 0.025939
+sigma_mse: 0.012956
+k_sigma_3: 0.064806
+p98_mse: 0.064821
+p99_mse: 0.067525

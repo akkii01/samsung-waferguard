@@ -1,0 +1,110 @@
+[
+  {
+    "epoch": 1.0,
+    "train_loss": 0.77932,
+    "val_macro_f1": 0.579,
+    "val_cwr": 0.5928,
+    "val_sev_mae": 0.941,
+    "scratch_recall": 0.069,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 2.0,
+    "train_loss": 0.1398,
+    "val_macro_f1": 0.9902,
+    "val_cwr": 0.993,
+    "val_sev_mae": 0.628,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 3.0,
+    "train_loss": 0.09655,
+    "val_macro_f1": 0.9897,
+    "val_cwr": 0.9906,
+    "val_sev_mae": 0.578,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 4.0,
+    "train_loss": 0.08102,
+    "val_macro_f1": 0.9568,
+    "val_cwr": 0.9672,
+    "val_sev_mae": 0.325,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 5.0,
+    "train_loss": 0.0837,
+    "val_macro_f1": 0.9864,
+    "val_cwr": 0.9883,
+    "val_sev_mae": 0.371,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 6.0,
+    "train_loss": 0.07854,
+    "val_macro_f1": 0.9934,
+    "val_cwr": 0.9953,
+    "val_sev_mae": 0.348,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 7.0,
+    "train_loss": 0.06595,
+    "val_macro_f1": 0.9899,
+    "val_cwr": 0.9914,
+    "val_sev_mae": 0.281,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 8.0,
+    "train_loss": 0.06681,
+    "val_macro_f1": 0.9967,
+    "val_cwr": 0.9977,
+    "val_sev_mae": 0.305,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 9.0,
+    "train_loss": 0.0643,
+    "val_macro_f1": 0.9967,
+    "val_cwr": 0.9977,
+    "val_sev_mae": 0.435,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 10.0,
+    "train_loss": 0.05691,
+    "val_macro_f1": 0.9967,
+    "val_cwr": 0.9977,
+    "val_sev_mae": 0.282,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 11.0,
+    "train_loss": 0.05522,
+    "val_macro_f1": 0.9967,
+    "val_cwr": 0.9977,
+    "val_sev_mae": 0.28,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  },
+  {
+    "epoch": 12.0,
+    "train_loss": 0.05648,
+    "val_macro_f1": 0.9967,
+    "val_cwr": 0.9977,
+    "val_sev_mae": 0.242,
+    "scratch_recall": 1.0,
+    "donut_recall": 1.0
+  }
+]

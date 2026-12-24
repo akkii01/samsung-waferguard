@@ -1,0 +1,93 @@
+# Fixed SECOM-to-Fab sensor channel mapping (PRD Section 4.4)
+seed: 2026
+channels:
+  RF_FWD_PWR_W:
+    secom_col: 0
+    setpoint: 1200.0
+    std: 12.0
+    module: ETCH
+    unit: W
+  RF_REFL_PWR_W:
+    secom_col: 1
+    setpoint: 18.0
+    std: 2.5
+    module: ETCH
+    unit: W
+  CHMBR_PRESS_mTorr:
+    secom_col: 2
+    setpoint: 45.0
+    std: 1.5
+    module: ETCH
+    unit: mTorr
+  THROTTLE_VALVE_POS_pct:
+    secom_col: 3
+    setpoint: 52.0
+    std: 2.0
+    module: ETCH
+    unit: pct
+  ESC_TEMP_C:
+    secom_col: 4
+    setpoint: 65.0
+    std: 0.4
+    module: ETCH
+    unit: C
+  HE_BACKSIDE_PRESS_Torr:
+    secom_col: 5
+    setpoint: 12.0
+    std: 0.3
+    module: ETCH
+    unit: Torr
+  GAS_CF4_sccm:
+    secom_col: 6
+    setpoint: 140.0
+    std: 2.0
+    module: ETCH
+    unit: sccm
+  GAS_O2_sccm:
+    secom_col: 7
+    setpoint: 35.0
+    std: 1.0
+    module: ETCH
+    unit: sccm
+  SHOWERHEAD_TEMP_C:
+    secom_col: 8
+    setpoint: 380.0
+    std: 1.2
+    module: CVD
+    unit: C
+  HOTPLATE_Z1_C:
+    secom_col: 9
+    setpoint: 110.0
+    std: 0.15
+    module: LITHO
+    unit: C
+  HOTPLATE_Z2_C:
+    secom_col: 10
+    setpoint: 110.0
+    std: 0.15
+    module: LITHO
+    unit: C
+  HOTPLATE_Z3_C:
+    secom_col: 11
+    setpoint: 110.0
+    std: 0.15
+    module: LITHO
+    unit: C
+  CMP_DOWNFORCE_psi:
+    secom_col: 12
+    setpoint: 3.5
+    std: 0.12
+    module: CMP
+    unit: psi
+  CMP_PAD_TEMP_C:
+    secom_col: 13
+    setpoint: 42.0
+    std: 0.6
+    module: CMP
+    unit: C
+  ROBOT_ARM_VIB_g:
+    secom_col: 14
+    setpoint: 0.08
+    std: 0.015
+    module: CMP
+    unit: g

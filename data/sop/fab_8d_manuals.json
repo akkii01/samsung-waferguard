@@ -1,0 +1,2156 @@
+[
+  {
+    "doc_id": "SOP-ETCH-114",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "Focus ring wear and edge uniformity limits",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-114.1",
+        "text": "Poly and oxide plasma etch chambers require wet clean every 300-450 RF_HOURS and dry clean every 40-60 RF_HOURS to prevent polymer flaking at the wafer rim.",
+        "signatures": [
+          "Edge-Ring",
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_HOURS",
+          "RF_FWD_PWR_W"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "WET_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-114.2",
+        "text": "Monitor RF_REFL_PWR_W drift and THROTTLE_VALVE_POS_pct oscillation. Reflected power exceeding 25 W indicates impedance mismatch near the edge ring.",
+        "signatures": [
+          "Edge-Ring",
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_REFL_PWR_W",
+          "THROTTLE_VALVE_POS_pct"
+        ],
+        "actions": [
+          "CHECK_RF_MATCH",
+          "INSPECT_FOCUS_RING"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-114.3",
+        "text": "If edge etch-rate non-uniformity exceeds 4% or RF forward power std over 15 min exceeds 1.5% of setpoint (RF_FWD_PWR_W instability > 2.5 sigma) with RF_HOURS > 350, hold queued lots, run dry clean, and inspect focus ring for erosion.",
+        "signatures": [
+          "Edge-Ring",
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0317"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-208",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD showerhead thermal uniformity and post-PM particle seasoning",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-208.1",
+        "text": "Center die failure blobs (Center signature) correlate with SHOWERHEAD_TEMP_C drift > 2.5 C from 380 C setpoint or chamber pressure steps after part swap.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "CALIBRATE_SHOWERHEAD",
+          "SEASON_CHAMBER"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-208.2",
+        "text": "Localized particle clusters (Loc signature) within 6 hours of PM end indicate insufficient chamber seasoning. Verify CHMBR_PRESS_mTorr z-spikes > 3.0 sigma and run 25-wafer dummy seasoning before releasing production lots.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0412",
+      "8D-2025-0509"
+    ]
+  },
+  {
+    "doc_id": "SOP-LITHO-305",
+    "doc_type": "SOP",
+    "module": "LITHO",
+    "title": "Lithography post-exposure bake-plate thermal zone control",
+    "sections": [
+      {
+        "section_id": "SOP-LITHO-305.1",
+        "text": "Donut defect rings (radial density peak at r_hat 0.4-0.7) are driven by mid-zone bake-plate offset. If HOTPLATE_Z2_C deviates from HOTPLATE_Z1_C and HOTPLATE_Z3_C by > 0.6 C, hold affected lots and recalibrate zone PID.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0621"
+    ]
+  },
+  {
+    "doc_id": "SOP-CMP-410",
+    "doc_type": "SOP",
+    "module": "CMP",
+    "title": "CMP pad conditioning, downforce limits and wafer-handler vibration",
+    "sections": [
+      {
+        "section_id": "SOP-CMP-410.1",
+        "text": "Linear Scratch signatures (line-ness > 0.85) trace to CMP slurry grit, CMP_DOWNFORCE_psi spikes > 0.35 psi above setpoint, or ROBOT_ARM_VIB_g bursts > 0.14 g during wafer transfer. Hold lots and inspect CMP pad and robot end-effector.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0714"
+    ]
+  },
+  {
+    "doc_id": "SOP-FAB-001",
+    "doc_type": "SOP",
+    "module": "ALL",
+    "title": "Zero-day novel excursion escalation and human-approval containment policy",
+    "sections": [
+      {
+        "section_id": "SOP-FAB-001.1",
+        "text": "Inspection and metrology tools (INSP, METRO, TEST) detect defects downstream and must never be blamed as process root cause. Always trace upstream chambers.",
+        "signatures": [
+          "Edge-Ring",
+          "Center",
+          "Donut",
+          "Scratch",
+          "Loc",
+          "Edge-Loc"
+        ],
+        "sensors": [],
+        "actions": [
+          "TRACE_UPSTREAM"
+        ]
+      },
+      {
+        "section_id": "SOP-FAB-001.2",
+        "text": "Unseen or novel spatial patterns (e.g., Near-full or Random wafer fails) must be flagged as NOVEL for immediate yield engineer review without forcing a known class. All lot holds and chamber cleans require signed human engineer approval.",
+        "signatures": [
+          "Near-full",
+          "Random"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "RF_FWD_PWR_W"
+        ],
+        "actions": [
+          "ENGINEER_REVIEW",
+          "HOLD_LOTS"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0801"
+    ]
+  },
+  {
+    "doc_id": "SOP-ETCH-501",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "ETCH process control procedure #1 for Edge-Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-501.1",
+        "text": "Control limit check 1 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-501.2",
+        "text": "Control limit check 2 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-501.3",
+        "text": "Control limit check 3 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0301"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-502",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #2 for Center mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-502.1",
+        "text": "Control limit check 1 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-502.2",
+        "text": "Control limit check 2 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-502.3",
+        "text": "Control limit check 3 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0302"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-503",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #3 for Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-503.1",
+        "text": "Control limit check 1 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-503.2",
+        "text": "Control limit check 2 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-503.3",
+        "text": "Control limit check 3 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0303"
+    ]
+  },
+  {
+    "doc_id": "SOP-LITHO-504",
+    "doc_type": "SOP",
+    "module": "LITHO",
+    "title": "LITHO process control procedure #4 for Donut mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-LITHO-504.1",
+        "text": "Control limit check 1 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-504.2",
+        "text": "Control limit check 2 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-504.3",
+        "text": "Control limit check 3 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0304"
+    ]
+  },
+  {
+    "doc_id": "SOP-CMP-505",
+    "doc_type": "SOP",
+    "module": "CMP",
+    "title": "CMP process control procedure #5 for Scratch mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CMP-505.1",
+        "text": "Control limit check 1 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-505.2",
+        "text": "Control limit check 2 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-505.3",
+        "text": "Control limit check 3 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0305"
+    ]
+  },
+  {
+    "doc_id": "SOP-ETCH-506",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "ETCH process control procedure #6 for Edge-Ring mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-506.1",
+        "text": "Control limit check 1 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-506.2",
+        "text": "Control limit check 2 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-506.3",
+        "text": "Control limit check 3 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0306"
+    ]
+  },
+  {
+    "doc_id": "SOP-ETCH-507",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "ETCH process control procedure #7 for Edge-Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-507.1",
+        "text": "Control limit check 1 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-507.2",
+        "text": "Control limit check 2 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-507.3",
+        "text": "Control limit check 3 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0307"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-508",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #8 for Center mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-508.1",
+        "text": "Control limit check 1 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-508.2",
+        "text": "Control limit check 2 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-508.3",
+        "text": "Control limit check 3 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0308"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-509",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #9 for Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-509.1",
+        "text": "Control limit check 1 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-509.2",
+        "text": "Control limit check 2 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-509.3",
+        "text": "Control limit check 3 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0309"
+    ]
+  },
+  {
+    "doc_id": "SOP-LITHO-510",
+    "doc_type": "SOP",
+    "module": "LITHO",
+    "title": "LITHO process control procedure #10 for Donut mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-LITHO-510.1",
+        "text": "Control limit check 1 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-510.2",
+        "text": "Control limit check 2 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-510.3",
+        "text": "Control limit check 3 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0310"
+    ]
+  },
+  {
+    "doc_id": "SOP-CMP-511",
+    "doc_type": "SOP",
+    "module": "CMP",
+    "title": "CMP process control procedure #11 for Scratch mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CMP-511.1",
+        "text": "Control limit check 1 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-511.2",
+        "text": "Control limit check 2 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-511.3",
+        "text": "Control limit check 3 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0311"
+    ]
+  },
+  {
+    "doc_id": "SOP-ETCH-512",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "ETCH process control procedure #12 for Edge-Ring mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-512.1",
+        "text": "Control limit check 1 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-512.2",
+        "text": "Control limit check 2 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-512.3",
+        "text": "Control limit check 3 for ETCH chambers: monitor RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS to prevent Edge-Ring yield excursions. Trigger DRY_CLEAN, INSPECT_FOCUS_RING if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0312"
+    ]
+  },
+  {
+    "doc_id": "SOP-ETCH-513",
+    "doc_type": "SOP",
+    "module": "ETCH",
+    "title": "ETCH process control procedure #13 for Edge-Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-ETCH-513.1",
+        "text": "Control limit check 1 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-513.2",
+        "text": "Control limit check 2 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      },
+      {
+        "section_id": "SOP-ETCH-513.3",
+        "text": "Control limit check 3 for ETCH chambers: monitor RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr to prevent Edge-Loc yield excursions. Trigger CHECK_ESC_CLAMP, DRY_CLEAN if cohort lift > 2.0x.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0313"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-514",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #14 for Center mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-514.1",
+        "text": "Control limit check 1 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-514.2",
+        "text": "Control limit check 2 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-514.3",
+        "text": "Control limit check 3 for CVD chambers: monitor SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm to prevent Center yield excursions. Trigger CALIBRATE_SHOWERHEAD if cohort lift > 2.0x.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0314"
+    ]
+  },
+  {
+    "doc_id": "SOP-CVD-515",
+    "doc_type": "SOP",
+    "module": "CVD",
+    "title": "CVD process control procedure #15 for Loc mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CVD-515.1",
+        "text": "Control limit check 1 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-515.2",
+        "text": "Control limit check 2 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      },
+      {
+        "section_id": "SOP-CVD-515.3",
+        "text": "Control limit check 3 for CVD chambers: monitor CHMBR_PRESS_mTorr, GAS_O2_sccm to prevent Loc yield excursions. Trigger RUN_SEASONING, PARTICLE_QUAL if cohort lift > 2.0x.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0315"
+    ]
+  },
+  {
+    "doc_id": "SOP-LITHO-516",
+    "doc_type": "SOP",
+    "module": "LITHO",
+    "title": "LITHO process control procedure #16 for Donut mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-LITHO-516.1",
+        "text": "Control limit check 1 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-516.2",
+        "text": "Control limit check 2 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      },
+      {
+        "section_id": "SOP-LITHO-516.3",
+        "text": "Control limit check 3 for LITHO chambers: monitor HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C to prevent Donut yield excursions. Trigger CALIBRATE_HOTPLATE_ZONES if cohort lift > 2.0x.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0316"
+    ]
+  },
+  {
+    "doc_id": "SOP-CMP-517",
+    "doc_type": "SOP",
+    "module": "CMP",
+    "title": "CMP process control procedure #17 for Scratch mitigation",
+    "sections": [
+      {
+        "section_id": "SOP-CMP-517.1",
+        "text": "Control limit check 1 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-517.2",
+        "text": "Control limit check 2 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      },
+      {
+        "section_id": "SOP-CMP-517.3",
+        "text": "Control limit check 3 for CMP chambers: monitor CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g to prevent Scratch yield excursions. Trigger INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT if cohort lift > 2.0x.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": [
+      "8D-2025-0317"
+    ]
+  },
+  {
+    "doc_id": "8D-2025-0317",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "8D Closure Report: Edge-Ring excursion on ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0317.D4",
+        "text": "Worn focus ring at 415 RF_HOURS on ETCH-04B caused Edge-Ring across 11 lots (4.2x lift). Replaced focus ring and ran dry clean.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0412",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "8D Closure Report: Center excursion on CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0412.D4",
+        "text": "Showerhead heater drift (+3.4 C) on CVD-02A produced Center fail blobs on 8 lots. Recalibrated thermal controller.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0509",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "8D Closure Report: Loc excursion on CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0509.D4",
+        "text": "Post-PM particle burst 3h after wet clean on CVD-05B caused Loc clusters. Extended dummy seasoning to 25 wafers.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "RUN_SEASONING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0621",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "8D Closure Report: Donut excursion on LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0621.D4",
+        "text": "Bake-plate Zone 2 drifted +0.9 C on LITHO-02A causing Donut failures. Re-tuned Zone 2 PID loop.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z2_C"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0714",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "8D Closure Report: Scratch excursion on CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0714.D4",
+        "text": "Micro-scratch excursion traced to CMP-03A pad glaze and downforce spike (+0.5 psi). Swapped pad and conditioner.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "HOLD_LOTS",
+          "INSPECT_CMP_PAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0801",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #1: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0801.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0802",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #2: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0802.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0803",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #3: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0803.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0804",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #4: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0804.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0805",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #5: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0805.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0806",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #6: Edge-Ring root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0806.D4",
+        "text": "Historical Edge-Ring excursion traced to ETCH chamber drift on RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS. Competing chambers falsified by normal cohort yield; resolved via DRY_CLEAN, INSPECT_FOCUS_RING.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0807",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #7: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0807.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0808",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #8: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0808.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0809",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #9: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0809.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0810",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #10: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0810.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0811",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #11: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0811.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0812",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #12: Edge-Ring root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0812.D4",
+        "text": "Historical Edge-Ring excursion traced to ETCH chamber drift on RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS. Competing chambers falsified by normal cohort yield; resolved via DRY_CLEAN, INSPECT_FOCUS_RING.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0813",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #13: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0813.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0814",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #14: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0814.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0815",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #15: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0815.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0816",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #16: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0816.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0817",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #17: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0817.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0818",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #18: Edge-Ring root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0818.D4",
+        "text": "Historical Edge-Ring excursion traced to ETCH chamber drift on RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS. Competing chambers falsified by normal cohort yield; resolved via DRY_CLEAN, INSPECT_FOCUS_RING.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0819",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #19: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0819.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0820",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #20: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0820.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0821",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #21: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0821.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0822",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #22: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0822.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0823",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #23: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0823.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0824",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #24: Edge-Ring root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0824.D4",
+        "text": "Historical Edge-Ring excursion traced to ETCH chamber drift on RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS. Competing chambers falsified by normal cohort yield; resolved via DRY_CLEAN, INSPECT_FOCUS_RING.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0825",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #25: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0825.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0826",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #26: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0826.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0827",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #27: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0827.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0828",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #28: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0828.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0829",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #29: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0829.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0830",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #30: Edge-Ring root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0830.D4",
+        "text": "Historical Edge-Ring excursion traced to ETCH chamber drift on RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS. Competing chambers falsified by normal cohort yield; resolved via DRY_CLEAN, INSPECT_FOCUS_RING.",
+        "signatures": [
+          "Edge-Ring"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "RF_REFL_PWR_W",
+          "RF_HOURS"
+        ],
+        "actions": [
+          "DRY_CLEAN",
+          "INSPECT_FOCUS_RING"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0831",
+    "doc_type": "8D",
+    "module": "ETCH",
+    "title": "Historical 8D #31: Edge-Loc root cause in ETCH",
+    "sections": [
+      {
+        "section_id": "8D-2025-0831.D4",
+        "text": "Historical Edge-Loc excursion traced to ETCH chamber drift on RF_FWD_PWR_W, ESC_TEMP_C, HE_BACKSIDE_PRESS_Torr. Competing chambers falsified by normal cohort yield; resolved via CHECK_ESC_CLAMP, DRY_CLEAN.",
+        "signatures": [
+          "Edge-Loc"
+        ],
+        "sensors": [
+          "RF_FWD_PWR_W",
+          "ESC_TEMP_C",
+          "HE_BACKSIDE_PRESS_Torr"
+        ],
+        "actions": [
+          "CHECK_ESC_CLAMP",
+          "DRY_CLEAN"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0832",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #32: Center root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0832.D4",
+        "text": "Historical Center excursion traced to CVD chamber drift on SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr, GAS_CF4_sccm. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_SHOWERHEAD.",
+        "signatures": [
+          "Center"
+        ],
+        "sensors": [
+          "SHOWERHEAD_TEMP_C",
+          "CHMBR_PRESS_mTorr",
+          "GAS_CF4_sccm"
+        ],
+        "actions": [
+          "CALIBRATE_SHOWERHEAD"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0833",
+    "doc_type": "8D",
+    "module": "CVD",
+    "title": "Historical 8D #33: Loc root cause in CVD",
+    "sections": [
+      {
+        "section_id": "8D-2025-0833.D4",
+        "text": "Historical Loc excursion traced to CVD chamber drift on CHMBR_PRESS_mTorr, GAS_O2_sccm. Competing chambers falsified by normal cohort yield; resolved via RUN_SEASONING, PARTICLE_QUAL.",
+        "signatures": [
+          "Loc"
+        ],
+        "sensors": [
+          "CHMBR_PRESS_mTorr",
+          "GAS_O2_sccm"
+        ],
+        "actions": [
+          "RUN_SEASONING",
+          "PARTICLE_QUAL"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0834",
+    "doc_type": "8D",
+    "module": "LITHO",
+    "title": "Historical 8D #34: Donut root cause in LITHO",
+    "sections": [
+      {
+        "section_id": "8D-2025-0834.D4",
+        "text": "Historical Donut excursion traced to LITHO chamber drift on HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Competing chambers falsified by normal cohort yield; resolved via CALIBRATE_HOTPLATE_ZONES.",
+        "signatures": [
+          "Donut"
+        ],
+        "sensors": [
+          "HOTPLATE_Z1_C",
+          "HOTPLATE_Z2_C",
+          "HOTPLATE_Z3_C"
+        ],
+        "actions": [
+          "CALIBRATE_HOTPLATE_ZONES"
+        ]
+      }
+    ],
+    "related_8d": []
+  },
+  {
+    "doc_id": "8D-2025-0835",
+    "doc_type": "8D",
+    "module": "CMP",
+    "title": "Historical 8D #35: Scratch root cause in CMP",
+    "sections": [
+      {
+        "section_id": "8D-2025-0835.D4",
+        "text": "Historical Scratch excursion traced to CMP chamber drift on CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Competing chambers falsified by normal cohort yield; resolved via INSPECT_CMP_PAD, CHECK_ROBOT_ALIGNMENT.",
+        "signatures": [
+          "Scratch"
+        ],
+        "sensors": [
+          "CMP_DOWNFORCE_psi",
+          "CMP_PAD_TEMP_C",
+          "ROBOT_ARM_VIB_g"
+        ],
+        "actions": [
+          "INSPECT_CMP_PAD",
+          "CHECK_ROBOT_ALIGNMENT"
+        ]
+      }
+    ],
+    "related_8d": []
+  }
+]

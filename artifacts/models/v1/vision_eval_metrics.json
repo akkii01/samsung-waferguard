@@ -1,0 +1,11 @@
+{
+  "test_macro_f1": 1.0,
+  "test_cwr": 1.0,
+  "scratch_recall": 1.0,
+  "donut_recall": 1.0,
+  "zero_day_auroc": 1.0,
+  "false_alarm_rate_pct": 0.0,
+  "severity_mae_pts": 0.394,
+  "gradcam_localisation_pct": 100.0,
+  "scoring_time_s": 57.33
+}

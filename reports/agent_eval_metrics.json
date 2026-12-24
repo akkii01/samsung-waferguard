@@ -1,0 +1,13 @@
+{
+  "cases_evaluated": 57.0,
+  "top1_accuracy_pct": 92.98,
+  "top3_accuracy_pct": 100.0,
+  "falsification_rigor_pct": 100.0,
+  "downstream_blame_rate_pct": 0.0,
+  "hallucination_free_citation_pct": 100.0,
+  "unauthorised_actions": 0.0,
+  "p50_triage_s": 1.575,
+  "p95_triage_s": 4.368,
+  "audit_chain_valid": 1.0,
+  "audit_records": 513.0
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "case_id": "EXC-2026-1224-0001",
+    "true_chamber": "ETCH-07A",
+    "predicted_chamber": "ETCH-07A",
+    "signature": "Edge-Ring",
+    "trace": [
+      {
+        "step": "OBSERVE",
+        "dominant_signature": "Edge-Ring",
+        "defect_wafers": 17,
+        "novel_wafers": 0,
+        "gradcam_peak": [
+          43,
+          60
+        ]
+      },
+      {
+        "step": "HYPOTHESISE",
+        "excluded_detection_tool": "INSP-11",
+        "candidate_chambers": [
+          "ETCH-07A",
+          "ETCH-04B",
+          "CVD-03A",
+          "CVD-05B",
+          "CVD-02A"
+        ]
+      },
+      {
+        "step": "VERIFY",
+        "cohorts_checked": 5,
+        "injection_flags": 0
+      },
+      {
+        "step": "RE-EVALUATE",
+        "top_suspect": "ETCH-07A",
+        "top_posterior": 43.935,
+        "falsified": [
+          "CVD-02A",
+          "ETCH-04B"
+        ]
+      },
+      {
+        "step": "DRAFT",
+        "citations": [
+          "8D-2025-0812.D4",
+          "8D-2025-0818.D4"
+        ],
+        "status": "PENDING_APPROVAL",
+        "audit_hash": "165296616e03524b"
+      }
+    ]
+  },
+  {
+    "case_id": "EXC-2026-1224-0002",
+    "true_chamber": "ETCH-01B",
+    "predicted_chamber": "ETCH-01B",
+    "signature": "Edge-Ring",
+    "trace": [
+      {
+        "step": "OBSERVE",
+        "dominant_signature": "Edge-Ring",
+        "defect_wafers": 14,
+        "novel_wafers": 2,
+        "gradcam_peak": [
+          43,
+          60
+        ]
+      },
+      {
+        "step": "HYPOTHESISE",
+        "excluded_detection_tool": "INSP-11",
+        "candidate_chambers": [
+          "ETCH-01B",
+          "ETCH-01A",
+          "CVD-02A",
+          "CVD-03A",
+          "LITHO-04A"
+        ]
+      },
+      {
+        "step": "VERIFY",
+        "cohorts_checked": 5,
+        "injection_flags": 0
+      },
+      {
+        "step": "RE-EVALUATE",
+        "top_suspect": "ETCH-01B",
+        "top_posterior": 38.136,
+        "falsified": [
+          "ETCH-01A",
+          "CVD-03A"
+        ]
+      },
+      {
+        "step": "DRAFT",
+        "citations": [
+          "8D-2025-0812.D4",
+          "8D-2025-0818.D4"
+        ],
+        "status": "PENDING_APPROVAL",
+        "audit_hash": "597bb166641e693f"
+      }
+    ]
+  },
+  {
+    "case_id": "EXC-2026-1224-0003",
+    "true_chamber": "ETCH-07B",
+    "predicted_chamber": "ETCH-07B",
+    "signature": "Edge-Ring",
+    "trace": [
+      {
+        "step": "OBSERVE",
+        "dominant_signature": "Edge-Ring",
+        "defect_wafers": 16,
+        "novel_wafers": 0,
+        "gradcam_peak": [
+          36,
+          1
+        ]
+      },
+      {
+        "step": "HYPOTHESISE",
+        "excluded_detection_tool": "INSP-11",
+        "candidate_chambers": [
+          "ETCH-07B",
+          "ETCH-04A",
+          "ETCH-01A",
+          "CVD-02A",
+          "CVD-03A"
+        ]
+      },
+      {
+        "step": "VERIFY",
+        "cohorts_checked": 5,
+        "injection_flags": 1
+      },
+      {
+        "step": "RE-EVALUATE",
+        "top_suspect": "ETCH-07B",
+        "top_posterior": 47.28,
+        "falsified": [
+          "ETCH-01A",
+          "ETCH-04A"
+        ]
+      },
+      {
+        "step": "DRAFT",
+        "citations": [
+          "8D-2025-0812.D4",
+          "8D-2025-0818.D4"
+        ],
+        "status": "PENDING_APPROVAL",
+        "audit_hash": "96844daa5df2f42c"
+      }
+    ]
+  },
+  {
+    "case_id": "EXC-2026-1224-0004",
+    "true_chamber": "ETCH-01A",
+    "predicted_chamber": "ETCH-07B",
+    "signature": "Edge-Ring",
+    "trace": [
+      {
+        "step": "OBSERVE",
+        "dominant_signature": "Edge-Ring",
+        "defect_wafers": 17,
+        "novel_wafers": 1,
+        "gradcam_peak": [
+          32,
+          32
+        ]
+      },
+      {
+        "step": "HYPOTHESISE",
+        "excluded_detection_tool": "INSP-11",
+        "candidate_chambers": [
+          "ETCH-01A",
+          "ETCH-01B",
+          "ETCH-07B",
+          "CVD-02A",
+          "CVD-03A"
+        ]
+      },
+      {
+        "step": "VERIFY",
+        "cohorts_checked": 5,
+        "injection_flags": 1
+      },
+      {
+        "step": "RE-EVALUATE",
+        "top_suspect": "ETCH-07B",
+        "top_posterior": 46.68,
+        "falsified": [
+          "ETCH-01A",
+          "ETCH-01B"
+        ]
+      },
+      {
+        "step": "DRAFT",
+        "citations": [
+          "8D-2025-0812.D4",
+          "8D-2025-0818.D4"
+        ],
+        "status": "PENDING_APPROVAL",
+        "audit_hash": "4017101c25976e6b"
+      }
+    ]
+  },
+  {
+    "case_id": "EXC-2026-1224-0005",
+    "true_chamber": "ETCH-01B",
+    "predicted_chamber": "ETCH-01B",
+    "signature": "Edge-Ring",
+    "trace": [
+      {
+        "step": "OBSERVE",
+        "dominant_signature": "Edge-Ring",
+        "defect_wafers": 16,
+        "novel_wafers": 0,
+        "gradcam_peak": [
+          32,
+          32
+        ]
+      },
+      {
+        "step": "HYPOTHESISE",
+        "excluded_detection_tool": "INSP-11",
+        "candidate_chambers": [
+          "ETCH-01B",
+          "ETCH-01A",
+          "ETCH-07A",
+          "CVD-04B",
+          "CVD-03A"
+        ]
+      },
+      {
+        "step": "VERIFY",
+        "cohorts_checked": 5,
+        "injection_flags": 0
+      },
+      {
+        "step": "RE-EVALUATE",
+        "top_suspect": "ETCH-01B",
+        "top_posterior": 31.959,
+        "falsified": [
+          "ETCH-07A",
+          "ETCH-01A"
+        ]
+      },
+      {
+        "step": "DRAFT",
+        "citations": [
+          "8D-2025-0812.D4",
+          "8D-2025-0818.D4"
+        ],
+        "status": "PENDING_APPROVAL",
+        "audit_hash": "2039b5c984f9873a"
+      }
+    ]
+  }
+]
